@@ -16,7 +16,7 @@ final class StatusItemController: NSObject {
 
     init(controller: AwakeController) {
         self.controller = controller
-        self.statusItem = NSStatusBar.system.statusItem(withLength: 40)
+        self.statusItem = NSStatusBar.system.statusItem(withLength: 30)
         super.init()
 
         configureStatusItem()
