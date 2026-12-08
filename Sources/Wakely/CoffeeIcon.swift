@@ -41,7 +41,7 @@ private struct CupPalette {
 @MainActor
 final class CoffeeIconAssets {
     static let shared = CoffeeIconAssets()
-    static let iconSize: CGFloat = 20
+    static let iconSize = CGSize(width: 40, height: 22)
 
     let steamOverlay: NSImage
 
@@ -91,7 +91,7 @@ final class CoffeeIconAssets {
             showsSteam: showsSteam,
             drawsCup: drawsCup
         )
-        .frame(width: Self.iconSize, height: Self.iconSize)
+        .frame(width: iconSize.width, height: iconSize.height)
 
         let renderer = ImageRenderer(content: content)
         renderer.scale = 3
@@ -99,18 +99,18 @@ final class CoffeeIconAssets {
 
         guard let image = renderer.nsImage else {
             if !drawsCup {
-                return NSImage(size: NSSize(width: Self.iconSize, height: Self.iconSize))
+                return NSImage(size: iconSize)
             }
             let fallback = NSImage(
                 systemSymbolName: "cup.and.saucer.fill",
                 accessibilityDescription: nil
-            ) ?? NSImage(size: NSSize(width: Self.iconSize, height: Self.iconSize))
+            ) ?? NSImage(size: iconSize)
             fallback.isTemplate = true
-            fallback.size = NSSize(width: Self.iconSize, height: Self.iconSize)
+            fallback.size = iconSize
             return fallback
         }
 
-        image.size = NSSize(width: Self.iconSize, height: Self.iconSize)
+        image.size = iconSize
         return image
     }
 }
@@ -120,13 +120,19 @@ struct CoffeeIconCanvas: View {
     var showsSteam = false
     var drawsCup = true
 
+    private let designWidth: CGFloat = 40
+    private let designHeight: CGFloat = 22
+
     private var palette: CupPalette {
         decorations.active ? .active : .idle
     }
 
     var body: some View {
         Canvas { context, canvasSize in
-            let scale = min(canvasSize.width, canvasSize.height) / 20
+            let scale = min(canvasSize.width / designWidth, canvasSize.height / designHeight)
+            let offsetX = (canvasSize.width - designWidth * scale) / 2
+            let offsetY = (canvasSize.height - designHeight * scale) / 2
+            context.translateBy(x: offsetX, y: offsetY)
             context.scaleBy(x: scale, y: scale)
             draw(context: &context)
         }
@@ -153,93 +159,93 @@ struct CoffeeIconCanvas: View {
 
     private func drawCup(context: inout GraphicsContext) {
         var cup = Path()
-        cup.move(to: CGPoint(x: 5.3, y: 8.3))
-        cup.addLine(to: CGPoint(x: 14.7, y: 8.3))
-        cup.addLine(to: CGPoint(x: 13.8, y: 13.2))
+        cup.move(to: CGPoint(x: 7.8, y: 9.4))
+        cup.addLine(to: CGPoint(x: 32.2, y: 9.4))
+        cup.addLine(to: CGPoint(x: 30.6, y: 17.0))
         cup.addQuadCurve(
-            to: CGPoint(x: 12.3, y: 14.5),
-            control: CGPoint(x: 13.7, y: 14.3)
+            to: CGPoint(x: 27.5, y: 19.2),
+            control: CGPoint(x: 30.4, y: 19.0)
         )
-        cup.addLine(to: CGPoint(x: 7.7, y: 14.5))
+        cup.addLine(to: CGPoint(x: 12.5, y: 19.2))
         cup.addQuadCurve(
-            to: CGPoint(x: 6.2, y: 13.2),
-            control: CGPoint(x: 6.3, y: 14.3)
+            to: CGPoint(x: 9.4, y: 17.0),
+            control: CGPoint(x: 9.6, y: 19.0)
         )
         cup.closeSubpath()
         context.fill(
             cup,
             with: .linearGradient(
                 Gradient(colors: [palette.cupTop, palette.cupBottom]),
-                startPoint: CGPoint(x: 10, y: 8.3),
-                endPoint: CGPoint(x: 10, y: 14.5)
+                startPoint: CGPoint(x: 20, y: 9.4),
+                endPoint: CGPoint(x: 20, y: 19.2)
             )
         )
 
         var handle = Path()
-        handle.move(to: CGPoint(x: 14.4, y: 9.5))
+        handle.move(to: CGPoint(x: 31.8, y: 11.4))
         handle.addCurve(
-            to: CGPoint(x: 14.4, y: 12.5),
-            control1: CGPoint(x: 18.2, y: 9.0),
-            control2: CGPoint(x: 18.2, y: 13.0)
+            to: CGPoint(x: 31.8, y: 17.4),
+            control1: CGPoint(x: 38.8, y: 10.8),
+            control2: CGPoint(x: 38.8, y: 18.0)
         )
         context.stroke(
             handle,
             with: .color(palette.base),
-            style: StrokeStyle(lineWidth: 1.25, lineCap: .round)
+            style: StrokeStyle(lineWidth: 2.0, lineCap: .round)
         )
 
         let saucer = Path(
-            roundedRect: CGRect(x: 3.2, y: 15.2, width: 13.6, height: 1.9),
-            cornerRadius: 0.95
+            roundedRect: CGRect(x: 2.2, y: 19.8, width: 35.6, height: 2.0),
+            cornerRadius: 1.0
         )
         context.fill(saucer, with: .color(palette.base))
     }
 
     private func drawLid(context: inout GraphicsContext) {
         let lid = Path(
-            roundedRect: CGRect(x: 4.5, y: 7.45, width: 11.0, height: 1.55),
-            cornerRadius: 0.75
+            roundedRect: CGRect(x: 6.8, y: 8.5, width: 26.4, height: 1.7),
+            cornerRadius: 0.85
         )
         context.fill(lid, with: .color(palette.lid))
 
         let knob = Path(
-            roundedRect: CGRect(x: 8.6, y: 6.75, width: 2.8, height: 0.85),
-            cornerRadius: 0.4
+            roundedRect: CGRect(x: 18.0, y: 7.7, width: 4.0, height: 0.9),
+            cornerRadius: 0.45
         )
         context.fill(knob, with: .color(palette.lid))
     }
 
     private func drawClockBadge(context: inout GraphicsContext) {
-        let ring = Path(ellipseIn: CGRect(x: 14.0, y: 1.2, width: 4.0, height: 4.0))
+        let ring = Path(ellipseIn: CGRect(x: 33.8, y: 1.0, width: 4.8, height: 4.8))
         context.stroke(
             ring,
             with: .color(palette.clock),
-            style: StrokeStyle(lineWidth: 0.9)
+            style: StrokeStyle(lineWidth: 1.0)
         )
 
         var hands = Path()
-        hands.move(to: CGPoint(x: 16.0, y: 3.2))
-        hands.addLine(to: CGPoint(x: 16.0, y: 2.2))
-        hands.move(to: CGPoint(x: 16.0, y: 3.2))
-        hands.addLine(to: CGPoint(x: 16.8, y: 3.6))
+        hands.move(to: CGPoint(x: 36.2, y: 3.4))
+        hands.addLine(to: CGPoint(x: 36.2, y: 2.1))
+        hands.move(to: CGPoint(x: 36.2, y: 3.4))
+        hands.addLine(to: CGPoint(x: 37.3, y: 3.8))
         context.stroke(
             hands,
             with: .color(palette.clock),
-            style: StrokeStyle(lineWidth: 0.8, lineCap: .round)
+            style: StrokeStyle(lineWidth: 0.9, lineCap: .round)
         )
     }
 
     private func drawSunBadge(context: inout GraphicsContext) {
-        let center = CGPoint(x: 3.6, y: 3.2)
+        let center = CGPoint(x: 4.6, y: 3.4)
         context.fill(
-            Path(ellipseIn: CGRect(x: 2.4, y: 2.0, width: 2.4, height: 2.4)),
+            Path(ellipseIn: CGRect(x: 3.0, y: 1.8, width: 3.2, height: 3.2)),
             with: .color(palette.sun)
         )
 
         for index in 0..<8 {
             let angle = Double(index) * .pi / 4
-            let inner: CGFloat = 1.75
-            let outer: CGFloat = 2.75
+            let inner: CGFloat = 2.3
+            let outer: CGFloat = 3.4
             var ray = Path()
             ray.move(
                 to: CGPoint(
@@ -256,17 +262,17 @@ struct CoffeeIconCanvas: View {
             context.stroke(
                 ray,
                 with: .color(palette.sun),
-                style: StrokeStyle(lineWidth: 0.75, lineCap: .round)
+                style: StrokeStyle(lineWidth: 0.9, lineCap: .round)
             )
         }
     }
 
     private func drawSteam(context: inout GraphicsContext) {
-        let bases: [CGFloat] = [7.5, 10.0, 12.5]
+        let bases: [CGFloat] = [15.0, 20.0, 25.0]
 
         for (index, baseX) in bases.enumerated() {
             let phase = Double(index) * 2.0
-            let bottomY: CGFloat = 7.2
+            let bottomY: CGFloat = 8.7
             let topY = 1.2 + CGFloat(sin(Double(index) * 1.7)) * 0.35
 
             var path = Path()
@@ -276,7 +282,7 @@ struct CoffeeIconCanvas: View {
             while y >= topY {
                 let progress = (bottomY - y) / max(bottomY - topY, 0.001)
                 let taper = 0.45 + 0.55 * progress
-                let x = baseX + CGFloat(sin(Double(y) * 1.65 + phase)) * taper
+                let x = baseX + CGFloat(sin(Double(y) * 1.65 + phase)) * taper * 1.25
                 let point = CGPoint(x: x, y: y)
 
                 if isFirst {
@@ -298,7 +304,7 @@ struct CoffeeIconCanvas: View {
                     startPoint: CGPoint(x: baseX, y: bottomY),
                     endPoint: CGPoint(x: baseX, y: topY)
                 ),
-                style: StrokeStyle(lineWidth: 1.0, lineCap: .round, lineJoin: .round)
+                style: StrokeStyle(lineWidth: 1.15, lineCap: .round, lineJoin: .round)
             )
         }
     }

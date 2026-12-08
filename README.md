@@ -11,7 +11,7 @@ A native macOS menu bar app that keeps your Mac awake.
 ## 下载安装
 
 从 [GitHub Releases](https://github.com/singleton-altman/wakely/releases/latest) 下载最新的
-`Wakely-1.0.1-macOS-arm64.zip`，解压后把 `Wakely.app` 拖到 `/Applications`。
+`Wakely-1.0.2-macOS-arm64.zip`，解压后把 `Wakely.app` 拖到 `/Applications`。
 
 当前发布包使用本机 ad-hoc 签名，未做 Apple 公证。首次打开如果被 Gatekeeper 拦截，请右键选择“打开”，或执行：
 

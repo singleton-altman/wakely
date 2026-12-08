@@ -46,7 +46,7 @@ enum SnapshotRenderer {
                         decorations: sample.decorations,
                         showsSteam: sample.showsSteam
                     )
-                    .frame(width: 64, height: 64)
+                    .frame(width: 72, height: 40)
                     .padding(8)
                     .background(
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -62,7 +62,7 @@ enum SnapshotRenderer {
         .padding(20)
         .background(Color(nsColor: .windowBackgroundColor))
 
-        renderView(AnyView(content), proposedWidth: 1_080, to: path)
+        renderView(AnyView(content), proposedWidth: 1_200, to: path)
     }
 
     private static func renderView(_ rootView: AnyView, proposedWidth: CGFloat, to path: String) {
