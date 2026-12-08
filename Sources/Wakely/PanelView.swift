@@ -41,7 +41,7 @@ struct PanelView: View {
                     .frame(width: 30, height: 30)
 
                 Image(systemName: "cup.and.saucer.fill")
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(.white)
             }
 
@@ -85,7 +85,7 @@ struct PanelView: View {
                         .frame(width: 40, height: 40)
 
                     Image(systemName: controller.isActive ? "cup.and.saucer.fill" : "play.fill")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: controller.isActive ? 17 : 15, weight: .semibold))
                 }
 
                 VStack(alignment: .leading, spacing: 2) {

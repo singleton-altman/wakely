@@ -41,6 +41,7 @@ private struct CupPalette {
 @MainActor
 final class CoffeeIconAssets {
     static let shared = CoffeeIconAssets()
+    static let iconSize: CGFloat = 20
 
     let steamOverlay: NSImage
 
@@ -90,7 +91,7 @@ final class CoffeeIconAssets {
             showsSteam: showsSteam,
             drawsCup: drawsCup
         )
-        .frame(width: 18, height: 18)
+        .frame(width: Self.iconSize, height: Self.iconSize)
 
         let renderer = ImageRenderer(content: content)
         renderer.scale = 3
@@ -98,18 +99,18 @@ final class CoffeeIconAssets {
 
         guard let image = renderer.nsImage else {
             if !drawsCup {
-                return NSImage(size: NSSize(width: 18, height: 18))
+                return NSImage(size: NSSize(width: Self.iconSize, height: Self.iconSize))
             }
             let fallback = NSImage(
                 systemSymbolName: "cup.and.saucer.fill",
                 accessibilityDescription: nil
-            ) ?? NSImage(size: NSSize(width: 18, height: 18))
+            ) ?? NSImage(size: NSSize(width: Self.iconSize, height: Self.iconSize))
             fallback.isTemplate = true
-            fallback.size = NSSize(width: 18, height: 18)
+            fallback.size = NSSize(width: Self.iconSize, height: Self.iconSize)
             return fallback
         }
 
-        image.size = NSSize(width: 18, height: 18)
+        image.size = NSSize(width: Self.iconSize, height: Self.iconSize)
         return image
     }
 }

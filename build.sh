@@ -9,8 +9,8 @@ if [ "${1:-}" = "debug" ]; then
 fi
 
 APP_NAME="Wakely"
-VERSION="1.0.0"
-BUILD_NUMBER="1"
+VERSION="1.0.1"
+BUILD_NUMBER="2"
 APP_DIR="dist/${APP_NAME}.app"
 
 swift build -c "$CONFIG"

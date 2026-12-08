@@ -16,7 +16,7 @@ final class StatusItemController: NSObject {
 
     init(controller: AwakeController) {
         self.controller = controller
-        self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        self.statusItem = NSStatusBar.system.statusItem(withLength: 24)
         super.init()
 
         configureStatusItem()
@@ -210,14 +210,20 @@ final class StatusItemController: NSObject {
         guard let button = statusItem.button else { return }
         button.layoutSubtreeIfNeeded()
 
-        let imageRect = button.cell?.imageRect(forBounds: button.bounds)
-            ?? NSRect(x: 6, y: (button.bounds.height - 18) / 2, width: 18, height: 18)
+        let iconSize = CoffeeIconAssets.iconSize
+        let fallbackRect = NSRect(
+            x: (button.bounds.width - iconSize) / 2,
+            y: (button.bounds.height - iconSize) / 2,
+            width: iconSize,
+            height: iconSize
+        )
+        let imageRect = button.cell?.imageRect(forBounds: button.bounds) ?? fallbackRect
 
         let side: CGFloat
         if imageRect.width > 1, imageRect.height > 1 {
-            side = min(18, max(8, min(imageRect.width, imageRect.height)))
+            side = min(iconSize, max(8, min(imageRect.width, imageRect.height)))
         } else {
-            side = 18
+            side = iconSize
         }
 
         steamView.frame = NSRect(
